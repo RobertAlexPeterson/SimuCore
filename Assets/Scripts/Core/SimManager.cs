@@ -9,8 +9,8 @@ namespace SimCore.Core
     {
         [SerializeField] private SimSettings settings;
 
-        
-        private readonly HashSet<ISimResettable> resettableObjects // Store resettable objects in a HashSet to avoid duplicates
+        // Store resettable objects in a HashSet to avoid duplicates
+        private readonly HashSet<ISimResettable> resettableObjects 
             = new HashSet<ISimResettable>();
         
         public SimState CurrentState { get; private set; }
@@ -20,8 +20,7 @@ namespace SimCore.Core
 
         public int CurrentEpisode { get; private set; }
 
-        public event Action<SimState, SimState>
-            OnStateChanged;
+        public event Action<SimState, SimState> OnStateChanged;
 
         
        

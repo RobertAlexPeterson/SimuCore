@@ -470,6 +470,65 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &320113863
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 320113865}
+  - component: {fileID: 320113864}
+  - component: {fileID: 320113866}
+  m_Layer: 0
+  m_Name: Sim Debugger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &320113864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 320113863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a268e45dfa548047aa51f2a541bc9a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimCore.Simulation.SimEventDebugger
+  simManager: {fileID: 2143694347}
+--- !u!4 &320113865
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 320113863}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.25533, y: 0.31268, z: -0.34363}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &320113866
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 320113863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8b0c175e4f7b7b4395b9ce696a8cd69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimCore.Simulation.SimLifecycleTester
+  simManager: {fileID: 2143694347}
 --- !u!1 &326362322
 GameObject:
   m_ObjectHideFlags: 0
@@ -1898,8 +1957,9 @@ GameObject:
   - component: {fileID: 1904953809}
   - component: {fileID: 1904953814}
   - component: {fileID: 1904953813}
+  - component: {fileID: 1904953815}
   m_Layer: 0
-  m_Name: Agent
+  m_Name: TestAgent
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2041,6 +2101,19 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &1904953815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1904953808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cfc842db1bc1c540bb70550f4bdcf4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimCore.Simulation.ResettableTestObject
+  simManager: {fileID: 0}
 --- !u!1 &1952240721
 GameObject:
   m_ObjectHideFlags: 0
@@ -2353,3 +2426,4 @@ SceneRoots:
   - {fileID: 1792944885}
   - {fileID: 2140517140}
   - {fileID: 2143694346}
+  - {fileID: 320113865}
