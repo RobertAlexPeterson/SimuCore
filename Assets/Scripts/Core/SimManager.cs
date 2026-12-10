@@ -1,42 +1,53 @@
-using SimCore.Interfaces;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using SimCore.Interfaces;
+
 
 namespace SimCore.Core
 {
+    [RequireComponent(typeof(SimClock))]
+    [DisallowMultipleComponent]
     public class SimManager : MonoBehaviour
     {
         [SerializeField] private SimSettings settings;
 
         // Store resettable objects in a HashSet to avoid duplicates
-        private readonly HashSet<ISimResettable> resettableObjects 
+        private readonly HashSet<ISimResettable> resettableObjects
             = new HashSet<ISimResettable>();
-        
+
         public SimState CurrentState { get; private set; }
             = SimState.Initializing;
 
         public SimSettings Settings => settings;
 
+        public SimClock Clock { get; private set; }
+
         public int CurrentEpisode { get; private set; }
 
         public event Action<SimState, SimState> OnStateChanged;
 
-        
-       
+
 
         private void Awake()
         {
             if (settings == null)
             {
-                Debug.LogError(
-                    "SimSettings has not been assigned.",
-                    this
-                );
+                Debug.LogError("SimSettings has not been assigned.", this);
 
                 enabled = false;
                 return;
             }
+
+            Clock = GetComponent<SimClock>();
+
+            if (Clock == null || !Clock.Initialize(this, settings))           
+            { 
+                Debug.LogError("SimClock initialization failed.", this);
+
+                enabled = false;
+                return;
+            }   
 
             InitializeSimulation();
         }
@@ -54,16 +65,12 @@ namespace SimCore.Core
         {
             if (CurrentState != SimState.Ready)
             {
-                Debug.LogWarning(
-                    "Simulation can only start from Ready state.",
-                    this
-                );
+                Debug.LogWarning("Simulation can only start from Ready state.", this);
                 return;
             }
 
             CurrentEpisode++;
 
-            Time.timeScale = 1f;
             TransitionTo(SimState.Running);
 
             Debug.Log($"Episode {CurrentEpisode} started.");
@@ -73,14 +80,10 @@ namespace SimCore.Core
         {
             if (CurrentState != SimState.Running)
             {
-                Debug.LogWarning(
-                    "Only a running simulation can be paused.",
-                    this
-                );
+                Debug.LogWarning("Only a running simulation can be paused.", this);
+
                 return;
             }
-
-            Time.timeScale = 0f;
 
             TransitionTo(SimState.Paused);
 
@@ -90,14 +93,10 @@ namespace SimCore.Core
         {
             if (CurrentState != SimState.Paused)
             {
-                Debug.LogWarning(
-                    "Only a paused simulation can be resumed",
-                    this
-                );
+                Debug.LogWarning("Only a paused simulation can be resumed", this);
+
                 return;
             }
-
-            Time.timeScale = 1f;
 
             TransitionTo(SimState.Running);
         }
@@ -106,18 +105,20 @@ namespace SimCore.Core
         {
             if (CurrentState != SimState.Running)
             {
-                Debug.LogWarning(
-                    "Only a running sim can be completed.",
-                    this
-                );
+                Debug.LogWarning("Only a running sim can be completed.", this);
+
                 return;
             }
 
-            Time.timeScale = 1f;
-
             TransitionTo(SimState.Completed);
 
-            Debug.Log($"Episode {CurrentEpisode} completed.");
+            Debug.Log(
+                $"Episode {CurrentEpisode} completed." +
+                $"Steps: {Clock.CurrentStep}, " +
+                $"Simulation time: " +
+                $"{Clock.ElapsedSimTime: F3}s",
+                this
+            );
         }
 
         public void ResetSim()
@@ -125,14 +126,10 @@ namespace SimCore.Core
             if (CurrentState == SimState.Initializing ||
                 CurrentState == SimState.Resetting)
             {
-                Debug.LogWarning(
-                    "Simulation cannot be reset while in its current state.",
-                    this
-                );
+                Debug.LogWarning("Simulation cannot be reset while in its current state.", this);
+
                 return;
             }
-
-            Time.timeScale = 0f;
 
             TransitionTo(SimState.Resetting);
 
@@ -143,8 +140,6 @@ namespace SimCore.Core
                     resettable.ResetSim();
                 }
             }
-
-            Time.timeScale = 1f;
 
             TransitionTo(SimState.Ready);
 
@@ -178,6 +173,7 @@ namespace SimCore.Core
                     $"{prevState}->{newState}",
                     this
                 );
+
                 return;
             }
 
@@ -221,7 +217,6 @@ namespace SimCore.Core
 
         private void OnDestroy()
         {
-            Time.timeScale = 1f;
             OnStateChanged = null;
             resettableObjects.Clear();
         }
